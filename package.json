@@ -1,0 +1,25 @@
+{
+  "name": "onlineword",
+  "private": true,
+  "version": "0.0.1",
+  "description": "在线编辑 Word 报告 - 前后端一体化 monorepo",
+  "packageManager": "pnpm@9.4.0",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "db:migrate": "pnpm --filter @onlineword/server db:migrate",
+    "db:generate": "pnpm --filter @onlineword/server db:generate",
+    "db:studio": "pnpm --filter @onlineword/server db:studio"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.6",
+    "typescript": "^5.4.5"
+  }
+}

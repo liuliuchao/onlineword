@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.output/
+*.log
+.env.local
+.env.*.local
+uploads/
+*.db
+*.db-journal
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.worktrees/

@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Template {
+  id           String   @id @default(uuid())
+  name         String
+  originalName String
+  filePath     String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Datasource {
+  id        String        @id @default(uuid())
+  name      String
+  type      String   // xml | json | api
+  content   String?
+  url       String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+model Mapping {
+  id             String @id @default(uuid())
+  templateId     String
+  datasourceId   String
+  fieldMappings  String // JSON
+  tableMappings  String // JSON
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
