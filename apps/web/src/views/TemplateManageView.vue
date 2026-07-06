@@ -11,7 +11,7 @@ const templates = ref<Template[]>([]);
 const loading = ref(false);
 const uploadKey = ref(0);
 
-function formatDate(value: string): string {
+function formatDate(value: string | Date): string {
   return new Intl.DateTimeFormat('zh-CN').format(new Date(value));
 }
 

@@ -1,5 +1,5 @@
 import type { Template } from '@onlineword/shared';
-import { apiClient } from './client.js';
+import { apiClient } from './client';
 
 export async function fetchTemplates(): Promise<Template[]> {
   const { data } = await apiClient.get<Template[]>('/templates');
