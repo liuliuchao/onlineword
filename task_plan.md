@@ -4,7 +4,7 @@
 构建一个基于 Vue 3 + Node.js 的在线 Word 报告编辑系统，支持导入 Word 模板，并将模板中的表格/标识与后台 XML 数据映射联动。
 
 ## 当前阶段
-阶段 5
+阶段 6
 
 ## 各阶段
 
@@ -40,10 +40,10 @@
 - **状态：** complete
 
 ### 阶段 6：docx-editor 接入
-- [ ] 调研/选型 docx-editor 方案（mammoth + docx 或开源组件）
-- [ ] 实现 docx 导入并渲染为可编辑内容
-- [ ] 实现编辑后保存/导出 docx
-- **状态：** pending
+- [x] 调研/选型 docx-editor 方案（mammoth + docx 或开源组件）
+- [x] 实现 docx 导入并渲染为可编辑内容
+- [x] 实现编辑后保存/导出 docx
+- **状态：** complete
 
 ### 阶段 7：XML 数据映射联动
 - [ ] 设计映射数据结构（占位符/表格 ↔ XML 字段）

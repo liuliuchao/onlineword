@@ -80,4 +80,45 @@
 | 我做了什么？ | 完成项目骨架、后端模板接口、前端模板管理页 |
 
 ---
+
+## 会话：2026-07-07
+
+### 阶段 6：docx-editor 接入
+- **状态：** complete
+- **开始时间：** 2026-07-07
+- 执行的操作：
+  - 安装 `@eigenpal/docx-editor-vue` 并引入样式
+  - 后端新增 `GET /api/templates/:id/download` 与 `PUT /api/templates/:id`
+  - 前端新增 `downloadTemplate` 与 `updateTemplate` API
+  - 创建 `EditorView.vue` 编辑器页面
+  - `TemplateManageView.vue` 增加“编辑”按钮并 emit 事件
+  - `App.vue` 增加 editor 视图与状态切换
+  - 端到端验证：上传 .docx、打开编辑器、保存、API curl 验证
+- 创建/修改的文件：
+  - `apps/web/package.json`
+  - `apps/web/src/main.ts`
+  - `apps/server/src/app.ts`
+  - `apps/web/src/api/template.ts`
+  - `apps/web/src/views/EditorView.vue`
+  - `apps/web/src/views/TemplateManageView.vue`
+  - `apps/web/src/App.vue`
+  - `task_plan.md`
+
+## 测试结果
+| 测试 | 输入 | 预期结果 | 实际结果 | 状态 |
+|------|------|---------|---------|------|
+| `pnpm typecheck` | server + web | 0 errors | 0 errors | 通过 |
+| 模板下载 API | GET /api/templates/:id/download | 返回 .docx 二进制 | 文件大小 37631 bytes | 通过 |
+| 模板更新 API | PUT /api/templates/:id | 返回更新后元数据 | updatedAt 已更新 | 通过 |
+| 浏览器上传 .docx | sample.docx | 列表新增一行 | 列表出现 sample.docx | 通过 |
+| 浏览器打开编辑器 | 点击“编辑” | 加载 Word 内容 | 编辑器显示 Test Report | 通过 |
+| 浏览器保存 | 点击“保存” | PUT 返回 200 | PUT 200 OK | 通过 |
+
+## 错误日志
+| 时间戳 | 错误 | 尝试次数 | 解决方案 |
+|--------|------|---------|---------|
+| 2026-07-07 | 旧 dev server 占用端口 3001 | 1 | taskkill 释放端口 |
+| 2026-07-07 | agent-browser 点击编辑后 HMR 状态混乱 | 1 | 重启 dev server 后恢复正常 |
+
+---
 *每个阶段完成后或遇到错误时更新此文件*
