@@ -12,3 +12,5 @@ uploads/
 !.vscode/extensions.json
 !.vscode/settings.json
 .worktrees
+.turbo/
+

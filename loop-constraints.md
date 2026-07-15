@@ -30,3 +30,19 @@
 
 ---
 <!-- Add your own rules below. Use plain English. The loop reads this verbatim. -->
+
+## Paths（onlineword 项目）
+- Never edit apps/server/prisma/migrations/ — 数据库迁移必须人工审核
+- Never edit uploads/, templates.json — 运行时数据文件，非代码
+- Never edit .turbo/, node_modules/, dist/
+- Never edit docker/ 或 CI 配置 without human approval
+
+## Code（onlineword 项目）
+- 修复前必须运行 `pnpm test`（turbo 全量）；单包用 `pnpm --filter @onlineword/server test` / `pnpm --filter @onlineword/web test`
+- 提交前必须通过 `pnpm typecheck`
+- 前端改动需用 agent-browser 在浏览器中验证后才算完成
+- 修改 packages/shared 或 packages/word-engine 后，必须确认依赖它的 apps 能正常 build
+
+## Push & Merge（onlineword 项目）
+- 当前开发分支是 master，PR 目标分支是 main — 两个分支都禁止自动合并/直接推送
+- 提交信息遵循现有规范: `type(scope): 描述`，如 `feat(web): add template list`、`fix(server): ...`
