@@ -121,4 +121,71 @@
 | 2026-07-07 | agent-browser 点击编辑后 HMR 状态混乱 | 1 | 重启 dev server 后恢复正常 |
 
 ---
+
+## 会话：2026-07-08
+
+### 阶段 7：XML 数据映射联动（SQL 视图方案）
+- **状态：** complete
+- **开始时间：** 2026-07-08
+- 执行的操作：
+  - 与用户确认采用 SQL 视图/查询映射方案
+  - 调整 Prisma Datasource 模型支持 view/query/table
+  - 扩展 @onlineword/shared 类型
+  - 使用 mammoth + node-html-parser 实现 word-engine 占位符/表格解析
+  - 后端新增 datasource、mapping CRUD 与模板解析接口
+  - 前端新增 DatasourceForm、DatasourceManager、MappingPanel 组件
+  - EditorView 改为左右分栏（编辑器 + 映射面板）
+  - TemplateManageView 增加数据源管理入口
+  - 端到端验证：创建数据源、解析模板占位符、配置字段映射、保存并回显
+- 创建/修改的文件：
+  - `apps/server/prisma/schema.prisma`
+  - `apps/server/src/app.ts`
+  - `packages/shared/src/types/datasource.ts`
+  - `packages/shared/src/types/mapping.ts`
+  - `packages/word-engine/src/types.ts`
+  - `packages/word-engine/src/parser.ts`
+  - `packages/word-engine/src/mapping.ts`
+  - `packages/word-engine/src/renderer.ts`
+  - `packages/word-engine/src/index.ts`
+  - `apps/web/src/api/datasource.ts`
+  - `apps/web/src/api/mapping.ts`
+  - `apps/web/src/api/template.ts`
+  - `apps/web/src/components/DatasourceForm.vue`
+  - `apps/web/src/components/DatasourceManager.vue`
+  - `apps/web/src/components/MappingPanel.vue`
+  - `apps/web/src/views/EditorView.vue`
+  - `apps/web/src/views/TemplateManageView.vue`
+  - `task_plan.md`
+
+## 测试结果
+| 测试 | 输入 | 预期结果 | 实际结果 | 状态 |
+|------|------|---------|---------|------|
+| `pnpm typecheck` | 全部包 | 0 errors | 4 successful | 通过 |
+| 创建数据源 API | view + schema | 返回 datasource | id/schema 正确 | 通过 |
+| 模板解析 API | test-template.docx | 识别占位符 | productName/productCode/table-1 | 通过 |
+| 创建映射 API | templateId + datasourceId + fieldMappings | 保存映射 | templateId/datasourceId 保留 | 通过 |
+| 浏览器数据源管理 | 点击按钮 | 弹出管理弹窗 | 列表显示数据源 | 通过 |
+| 浏览器映射面板 | 打开编辑器 | 列出占位符和表格 | 普通字段/表格映射分区显示 | 通过 |
+| 浏览器保存映射 | 选择字段后保存 | 后端保存成功 | API 返回映射记录 | 通过 |
+| 浏览器映射回显 | 刷新后重新打开 | 显示已保存映射 | 数据源和字段已选中 | 通过 |
+
+## 错误日志
+| 时间戳 | 错误 | 尝试次数 | 解决方案 |
+|--------|------|---------|---------|
+| 2026-07-08 | Prisma generate 报 EPERM | 2 | 删除 locked query engine 临时文件后重试 |
+| 2026-07-08 | tsx watch 重启时端口 3001 未释放 | 1 | 预编译 word-engine/shared 后单独启动服务 |
+| 2026-07-08 | Web 类型检查：@onlineword/word-engine 找不到 | 1 | 在 apps/web 添加 workspace 依赖 |
+| 2026-07-08 | Web 类型检查：Element Plus 表格行类型推断失败 | 1 | 模板中使用 `as Datasource` 显式断言 |
+| 2026-07-08 | 保存映射后 templateId/datasourceId 为空 | 1 | deserializeMappings 保留原始字段 |
+
+## 五问重启检查
+| 问题 | 答案 |
+|------|------|
+| 我在哪里？ | 阶段 7 已完成，准备进入阶段 8（报告导出） |
+| 我要去哪里？ | 阶段 8：根据模板 + 映射 + 产品代码生成最终 docx |
+| 目标是什么？ | 在线编辑 Word 报告，支持模板与 SQL 视图字段映射联动 |
+| 我学到了什么？ | SQL 视图映射比 XML 文件更适合多表聚合的资管季报场景 |
+| 我做了什么？ | 完成数据源管理、模板解析、映射配置 UI 与后端持久化 |
+
+---
 *每个阶段完成后或遇到错误时更新此文件*
