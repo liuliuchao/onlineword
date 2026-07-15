@@ -1,17 +1,12 @@
 # Loop State — onlineword
 
-Last run: 2026-07-15T13:59:42Z (daily-triage, report-only)
+Last run: 2026-07-15T15:04:40Z (daily-triage, report-only)
 
 ## High Priority (loop is acting or waiting on human)
 
-1. **17 项未提交改动堆积（loop 基础设施 + 测试地基），需人工审核提交**
-   - Why: 无 git remote = 无异地备份，工作丢失风险真实存在；脏工作区还会污染后续 loop 的 git 信号
-   - Action: 人工按逻辑块提交——① loop 脚手架（`.claude/`、`LOOP.md`、`AGENTS.md`）② loop 项目化配置（`loop-*.md`、`STATE.md`、`docs/safety.md`、`.gitignore`）③ 冒烟测试（`app.ts` guard + `tests/`）④ 既有文档（`progress.md`、`task_plan.md`、`templates.json`、`test.http`）。Constraints 要求：提交前告知用户
-   - Effort: S（<30min）
-
-2. **`.claude/settings.local.json` 已 staged，不应入库**
-   - Why: 本地个人权限文件，含机器特定配置；入库后每次权限变动都产生噪音 diff
-   - Action: `git rm --cached .claude/settings.local.json` + 加入 `.gitignore`，在第 1 项提交前完成
+1. **`.claude/settings.local.json` 已在 d5cd260 提交入库，需清理**
+   - Why: 本地个人权限文件，含机器特定配置；跟踪后每次权限变动都产生噪音 diff（已入历史，无需重写历史，停止跟踪即可）
+   - Action: 人工执行 `git rm --cached .claude/settings.local.json` + `.gitignore` 增加 `.claude/settings.local.json` + 提交清理。Constraints：提交前告知用户
    - Effort: XS
 
 ## Watch List
@@ -22,10 +17,16 @@ Last run: 2026-07-15T13:59:42Z (daily-triage, report-only)
 
 ## Recent Noise (ignored this run)
 
-- `.turbo` 缓存：已出 git 索引并入 `.gitignore`（本会话已处理）
+- 两次提交信息均为 "first commit"（d5cd260、a03fe12），不符合 `type(scope): 描述` 规范 — 既成事实不重写，后续提交需遵守
 - `uploads/` 运行时目录：`.gitignore` 已覆盖
-- `LOOP.md` 两条死链接（`patterns/daily-triage.md`、`docs/loop-design-checklist.md`，指向仓库外）：脚手架残留，无功能影响
+- `LOOP.md` 两条死链接（`patterns/daily-triage.md`、`docs/loop-design-checklist.md`）：脚手架残留，无功能影响
 - 无 remote / CI / issues 可查：本地项目，triage 输入仅本地 git + 测试信号
 
 ---
-Run log: 2026-07-15T13:59:42Z → loop-run-log.md
+Run log: 2026-07-15T15:04:40Z → loop-run-log.md
+
+## State Updates（供下次运行参考）
+
+- ✅ 上轮 High #1（17 项未提交堆积）**已解决**：人工分 2 个提交入库（d5cd260、a03fe12），工作区已干净
+- ⚠️ 上轮 High #2 演变：settings.local.json 由 staged 变为**已提交**（d5cd260），见本轮 High #1
+- 今日 budget：2/2 次运行已用完，下次定时运行应在 2026-07-16

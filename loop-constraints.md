@@ -44,5 +44,5 @@
 - 修改 packages/shared 或 packages/word-engine 后，必须确认依赖它的 apps 能正常 build
 
 ## Push & Merge（onlineword 项目）
-- 当前开发分支是 master，PR 目标分支是 main — 两个分支都禁止自动合并/直接推送
+- 当前开发分支是 main（本地仓库，无 remote）；loop 禁止自动合并/推送，任何提交必须先告知用户并获确认
 - 提交信息遵循现有规范: `type(scope): 描述`，如 `feat(web): add template list`、`fix(server): ...`
