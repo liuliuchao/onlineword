@@ -5,6 +5,7 @@
 | Pattern | Cadence | Status | Command |
 |---------|---------|--------|---------|
 | Daily Triage | 1d | L1 report-only | `/loop 1d Run $loop-triage` |
+| Oplog Progress | 1d | L1 report-only | `/loop 1d 依次执行：constraints → budget(pattern=oplog-progress) → 检查 oplog 模块进度信号 → 写 STATE-oplog.md → 追加 run-log` |
 
 ## Human Gates
 
